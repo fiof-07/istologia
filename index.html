@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Parziale di Istologia</title>
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icone/apple-touch-icon.png">
+  <meta name="theme-color" content="#5b6ee1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Istologia">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Applica subito il tema salvato per evitare il "lampo" bianco -->
+  <script>
+    try { if (localStorage.getItem("isto-tema") === "scuro") document.documentElement.setAttribute("data-tema", "scuro"); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Salta al contenuto</a>
+
+  <header class="barra">
+    <div class="barra-interna">
+      <a class="barra-home" href="#/home">🔬 <span>Home</span></a>
+      <label class="barra-menu">
+        <span class="sr-only">Vai all'argomento</span>
+        <select id="menu-argomenti" aria-label="Vai all'argomento"></select>
+      </label>
+      <a class="barra-link" href="#/ripasso" title="Simulazione d'esame">🎓 <span>Simulazione</span></a>
+      <button id="tema" class="barra-tema" type="button" aria-label="Attiva tema scuro" aria-pressed="false">
+        <span class="tema-icona" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenuto" tabindex="-1"></main>
+
+  <footer class="piede">Appunti di studio · Parziale di Istologia</footer>
+
+  <!-- Dati: ogni file fa window.SEZIONI.push({...}) -->
+  <script>window.SEZIONI = [];</script>
+  <script src="js/data/connettivo.js"></script>
+  <script src="js/data/adiposo.js"></script>
+  <script src="js/data/cartilagineo.js"></script>
+  <script src="js/data/osseo.js"></script>
+  <script src="js/data/osteogenesi.js"></script>
+  <script src="js/data/sangue.js"></script>
+  <script src="js/data/muscolare.js"></script>
+  <script src="js/data/nervoso.js"></script>
+
+  <script src="js/illustrazioni.js"></script>
+  <script src="js/componenti.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
